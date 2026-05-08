@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projeto Integrador</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'DM Sans',sans-serif}
+.page{display:none}
+.page.active{display:block}
+.fade-in{animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+.slide-up{animation:slideUp .5s ease forwards;opacity:0}
+.slide-up:nth-child(1){animation-delay:.1s}
+.slide-up:nth-child(2){animation-delay:.2s}
+.slide-up:nth-child(3){animation-delay:.3s}
+.slide-up:nth-child(4){animation-delay:.4s}
+.slide-up:nth-child(5){animation-delay:.5s}
+.slide-up:nth-child(6){animation-delay:.6s}
+.chat-bubble-left{background:#f0f2f5;border-radius:2px 18px 18px 18px}
+.chat-bubble-right{border-radius:18px 2px 18px 18px}
+.card-hover{transition:transform .2s,box-shadow .2s}
+.card-hover:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.12)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:9999;padding:12px 24px;border-radius:12px;font-weight:500;animation:toastIn .3s ease}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 3px rgba(14,165,133,0.15)}
+.star-btn{cursor:pointer;transition:all .15s}
+.star-btn:hover{transform:scale(1.2)}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-thumb{background:#d1d5db;border-radius:3px}
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full w-full overflow-auto" style="background:#f8faf9"><!-- TOAST -->
+   <div id="toast" class="toast hidden" style="background:#0ea585;color:#fff"></div><!-- ========== LANDING PAGE ========== -->
+   <div id="page-landing" class="page active"><!-- Nav -->
+    <nav class="flex items-center justify-between px-6 py-4 md:px-12" style="background:#fff;border-bottom:1px solid #e8ece9">
+     <div class="flex items-center gap-2">
+      <div style="background:#0ea585;width:32px;height:32px;border-radius:10px" class="flex items-center justify-center"><i data-lucide="zap" style="color:#fff;width:18px;height:18px"></i>
+      </div><span id="nav-brand" class="text-xl font-bold" style="color:#1a2e28">Projeto Integrador</span>
+     </div>
+     <div class="flex items-center gap-3"><button onclick="showPage('login')" class="px-4 py-2 rounded-xl text-sm font-600" style="color:#0ea585">Entrar</button> <button onclick="showPage('register')" class="px-5 py-2 rounded-xl text-sm font-semibold text-white" style="background:#0ea585">Cadastrar</button>
+     </div>
+    </nav><!-- Hero -->
+    <section class="flex flex-col items-center text-center px-6 pt-16 pb-20 md:pt-24 md:pb-28">
+     <div class="slide-up inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold mb-6" style="background:#e6f7f2;color:#0ea585"><i data-lucide="shield-check" style="width:14px;height:14px"></i> Garantia de proteção ao cliente
+     </div>
+     <h1 id="hero-title" class="slide-up text-4xl md:text-6xl font-bold leading-tight max-w-3xl" style="font-family:'Playfair Display',serif;color:#1a2e28">Encontre o profissional ideal</h1>
+     <p id="hero-subtitle" class="slide-up mt-5 text-lg md:text-xl max-w-xl" style="color:#5f7a70">Conectamos você aos melhores prestadores de serviço da sua região, com segurança e praticidade.</p>
+     <div class="slide-up flex flex-col sm:flex-row gap-3 mt-10"><button onclick="showPage('register')" class="px-8 py-3.5 rounded-2xl text-white font-semibold text-base flex items-center gap-2 hover:opacity-90 transition" style="background:#0ea585"> <i data-lucide="user-plus" style="width:18px;height:18px"></i> Começar agora </button> 
+        <button onclick="document.getElementById('features-section').scrollIntoView({behavior:'smooth'})" class="px-8 py-3.5 rounded-2xl font-semibold text-base flex items-center gap-2 transition" style="background:#e6f7f2;color:#0ea585"> Saiba mais <i data-lucide="arrow-down" style="width:16px;height:16px"></i> </button>
+     </div>
+    </section><!-- Features -->
+    <section id="features-section" class="px-6 md:px-12 pb-20">
+     <div class="max-w-5xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="slide-up p-6 rounded-2xl" style="background:#fff;border:1px solid #e8ece9">
+       <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background:#e6f7f2">
+        <i data-lucide="shield" style="color:#0ea585;width:22px;height:22px"></i>
+       </div>
+       <h3 class="font-bold text-base mb-2" style="color:#1a2e28">Proteção Garantida</h3>
+       <p class="text-sm leading-relaxed" style="color:#5f7a70">Se o prestador causar danos à sua propriedade, a plataforma assume a responsabilidade e cobre os prejuízos.</p>
+      </div>
+      <div class="slide-up p-6 rounded-2xl" style="background:#fff;border:1px solid #e8ece9">
+       <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background:#e6f7f2">
+        <i data-lucide="message-circle" style="color:#0ea585;width:22px;height:22px"></i>
+       </div>
+       <h3 class="font-bold text-base mb-2" style="color:#1a2e28">Chat Integrado</h3>
+       <p class="text-sm leading-relaxed" style="color:#5f7a70">Converse diretamente com o profissional antes, durante e após o serviço. Tudo registrado na plataforma.</p>
+      </div>
+      <div class="slide-up p-6 rounded-2xl" style="background:#fff;border:1px solid #e8ece9">
+       <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background:#e6f7f2">
+        <i data-lucide="rotate-ccw" style="color:#0ea585;width:22px;height:22px"></i>
+       </div>
+       <h3 class="font-bold text-base mb-2" style="color:#1a2e28">Estorno Facilitado</h3>
+       <p class="text-sm leading-relaxed" style="color:#5f7a70">Solicite o reembolso do valor pago na plataforma de forma rápida e descomplicada a qualquer momento.</p>
+      </div>
+      <div class="slide-up p-6 rounded-2xl" style="background:#fff;border:1px solid #e8ece9">
+       <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background:#e6f7f2">
+        <i data-lucide="headphones" style="color:#0ea585;width:22px;height:22px"></i>
+       </div>
+       <h3 class="font-bold text-base mb-2" style="color:#1a2e28">Suporte Completo</h3>
+       <p class="text-sm leading-relaxed" style="color:#5f7a70">Atendimento dedicado para clientes e prestadores, disponível por chat, e-mail e telefone.</p>
+      </div>
+      <div class="slide-up p-6 rounded-2xl" style="background:#fff;border:1px solid #e8ece9">
+       <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background:#e6f7f2">
+        <i data-lucide="clipboard-check" style="color:#0ea585;width:22px;height:22px"></i>
+       </div>
+       <h3 class="font-bold text-base mb-2" style="color:#1a2e28">Cadastro Simples</h3>
+       <p class="text-sm leading-relaxed" style="color:#5f7a70">Em poucos passos você cria sua conta e já pode contratar ou oferecer serviços imediatamente.</p>
+      </div>
+      <div class="slide-up p-6 rounded-2xl" style="background:#fff;border:1px solid #e8ece9">
+       <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background:#e6f7f2">
+        <i data-lucide="star" style="color:#0ea585;width:22px;height:22px"></i>
+       </div>
+       <h3 class="font-bold text-base mb-2" style="color:#1a2e28">Avaliações Reais</h3>
+       <p class="text-sm leading-relaxed" style="color:#5f7a70">Veja avaliações verificadas de outros clientes antes de contratar qualquer profissional.</p>
+      </div>
+     </div>
+    </section><!-- Footer -->
+    <footer class="px-6 py-8 text-center text-sm" style="color:#5f7a70;border-top:1px solid #e8ece9">
+     © 2025 Projeto Integrador — Todos os direitos reservados.
+    </footer>
+   </div><!-- ========== REGISTER PAGE ========== -->
+   <div id="page-register" class="page">
+    <div class="min-h-full flex flex-col items-center justify-center px-6 py-12" style="background:#f8faf9">
+     <div class="w-full max-w-md fade-in"><button onclick="showPage('landing')" class="flex items-center gap-1 text-sm mb-8 font-medium" style="color:#5f7a70"> <i data-lucide="arrow-left" style="width:16px;height:16px"></i> Voltar </button>
+      <h2 class="text-2xl font-bold mb-1" style="color:#1a2e28">Crie sua conta</h2>
+      <p class="text-sm mb-8" style="color:#5f7a70">É rápido e gratuito</p>
+      <form onsubmit="handleRegister(event)" class="space-y-4">
+       <div><label for="reg-name" class="block text-sm font-medium mb-1.5" style="color:#1a2e28">Nome completo</label> <input id="reg-name" type="text" required placeholder="Seu nome" class="w-full px-4 py-3 rounded-xl text-sm" style="background:#fff;border:1px solid #d4ddd8;color:#1a2e28">
+       </div>
+       <div><label for="reg-email" class="block text-sm font-medium mb-1.5" style="color:#1a2e28">E-mail</label> <input id="reg-email" type="email" required placeholder="email@exemplo.com" class="w-full px-4 py-3 rounded-xl text-sm" style="background:#fff;border:1px solid #d4ddd8;color:#1a2e28">
+       </div>
+       <div><label for="reg-type" class="block text-sm font-medium mb-1.5" style="color:#1a2e28">Tipo de conta</label> <select id="reg-type" class="w-full px-4 py-3 rounded-xl text-sm" style="background:#fff;border:1px solid #d4ddd8;color:#1a2e28"> <option value="client">Sou cliente</option> <option value="provider">Sou prestador de serviço</option> </select>
+       </div>
+       <div id="reg-category-wrap" class="hidden"><label for="reg-category" class="block text-sm font-medium mb-1.5" style="color:#1a2e28">Categoria do serviço</label> <select id="reg-category" class="w-full px-4 py-3 rounded-xl text-sm" style="background:#fff;border:1px solid #d4ddd8;color:#1a2e28"> <option>Eletricista</option><option>Encanador</option><option>Pintor</option><option>Diarista</option><option>Jardineiro</option><option>Técnico de TI</option><option>Outro</option> </select>
+       </div><button type="submit" class="w-full py-3.5 rounded-2xl text-white font-semibold text-sm hover:opacity-90 transition" style="background:#0ea585">Criar conta</button>
+      </form>
+      <p class="text-center text-sm mt-6" style="color:#5f7a70">Já tem uma conta? <button onclick="showPage('login')" class="font-semibold" style="color:#0ea585">Entrar</button></p>
+     </div>
+    </div>
+   </div><!-- ========== LOGIN PAGE ========== -->
+   <div id="page-login" class="page">
+    <div class="min-h-full flex flex-col items-center justify-center px-6 py-12" style="background:#f8faf9">
+     <div class="w-full max-w-md fade-in"><button onclick="showPage('landing')" class="flex items-center gap-1 text-sm mb-8 font-medium" style="color:#5f7a70"> <i data-lucide="arrow-left" style="width:16px;height:16px"></i> Voltar </button>
+      <h2 class="text-2xl font-bold mb-1" style="color:#1a2e28">Bem-vindo de volta</h2>
+      <p class="text-sm mb-8" style="color:#5f7a70">Entre na sua conta</p>
+      <form onsubmit="handleLogin(event)" class="space-y-4">
+       <div><label for="login-email" class="block text-sm font-medium mb-1.5" style="color:#1a2e28">E-mail</label> <input id="login-email" type="email" required placeholder="email@exemplo.com" class="w-full px-4 py-3 rounded-xl text-sm" style="background:#fff;border:1px solid #d4ddd8;color:#1a2e28">
+       </div><button type="submit" class="w-full py-3.5 rounded-2xl text-white font-semibold text-sm hover:opacity-90 transition" style="background:#0ea585">Entrar</button>
+      </form>
+     </div>
+    </div>
+   </div><!-- ========== DASHBOARD ========== -->
+   <div id="page-dashboard" class="page"><!-- Top bar -->
+    <nav id="dash-nav" class="flex items-center justify-between px-5 py-3 sticky top-0 z-50" style="background:#fff;border-bottom:1px solid #e8ece9">
+     <div class="flex items-center gap-2">
+      <div style="background:#0ea585;width:28px;height:28px;border-radius:8px" class="flex items-center justify-center">
+       <i data-lucide="zap" style="color:#fff;width:15px;height:15px"></i>
+      </div><span id="dash-brand" class="font-bold" style="color:#1a2e28">Projeto Integrador</span>
+     </div>
+     <div class="flex items-center gap-2"><button onclick="showDashTab('search')" class="dash-tab p-2 rounded-xl transition" title="Buscar"><i data-lucide="search" style="width:20px;height:20px"></i></button> <button onclick="showDashTab('chat')" class="dash-tab p-2 rounded-xl transition relative" title="Mensagens"><i data-lucide="message-circle" style="width:20px;height:20px"></i><span id="chat-badge" class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full text-white text-[10px] font-bold flex items-center justify-center" style="background:#ef4444">2</span></button> <button onclick="showDashTab('wallet')" class="dash-tab p-2 rounded-xl transition" title="Carteira"><i data-lucide="wallet" style="width:20px;height:20px"></i></button> <button onclick="showDashTab('support')" class="dash-tab p-2 rounded-xl transition" title="Suporte"><i data-lucide="headphones" style="width:20px;height:20px"></i></button> <button onclick="showDashTab('profile')" class="dash-tab p-2 rounded-xl transition" title="Perfil"><i data-lucide="user" style="width:20px;height:20px"></i></button>
+     </div>
+    </nav>
+    <div class="max-w-3xl mx-auto px-5 py-6"><!-- TAB: SEARCH -->
+     <div id="tab-search" class="dash-content fade-in">
+      <div id="search-view">
+       <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-semibold text-slate-700">Prestadores em destaque</h2>
+        <div class="flex gap-2"><select class="text-sm bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-slate-600" onchange="filterByCategory(this.value)"> <option value="">Todas categorias</option> <option value="eletricista">Eletricista</option> <option value="encanador">Encanador</option> <option value="pintor">Pintor</option> <option value="marceneiro">Marceneiro</option> <option value="designer">Designer</option> <option value="desenvolvedor">Desenvolvedor</option> </select>
+        </div>
+       </div>
+       <div id="providers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+      <div id="profile-view" class="hidden fade-in"><button onclick="showSearchView()" class="flex items-center gap-1 text-emerald-600 text-sm font-medium mb-4 hover:underline"> <i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar aos resultados </button>
+       <div id="profile-content"></div>
+      </div>
+     </div><!-- TAB: CHAT -->
+     <div id="tab-chat" class="dash-content hidden fade-in">
+      <div id="chat-list-view">
+       <h2 class="text-xl font-bold mb-5" style="color:#1a2e28">Mensagens</h2>
+       <div id="chat-contacts" class="space-y-2"></div>
+      </div>
+      <div id="chat-conversation-view" class="hidden"><button onclick="backToChats()" class="flex items-center gap-1 text-sm font-medium mb-4" style="color:#0ea585"><i data-lucide="arrow-left" style="width:16px;height:16px"></i> Voltar</button>
+       <div id="chat-header" class="flex items-center gap-3 mb-4 pb-4" style="border-bottom:1px solid #e8ece9"></div>
+       <div id="chat-messages" class="space-y-3 mb-4" style="max-height:360px;overflow-y:auto"></div>
+       <form onsubmit="sendMessage(event)" class="flex gap-2"><input id="chat-input" type="text" required placeholder="Digite sua mensagem..." class="flex-1 px-4 py-3 rounded-xl text-sm" style="background:#fff;border:1px solid #d4ddd8;color:#1a2e28"> <button type="submit" class="px-4 py-3 rounded-xl text-white" style="background:#0ea585"><i data-lucide="send" style="width:18px;height:18px"></i></button>
+       </form>
+      </div>
+     </div><!-- TAB: WALLET -->
+     <div id="tab-wallet" class="dash-content hidden fade-in">
+      <h2 class="text-xl font-bold mb-5" style="color:#1a2e28">Carteira</h2>
+      <div class="p-6 rounded-2xl mb-6" style="background:linear-gradient(135deg,#0ea585,#0c8a6f);color:#fff">
+       <p class="text-sm opacity-80 mb-1">Saldo disponível</p>
+       <p class="text-3xl font-bold">R$ 350,00</p>
+      </div>
+      <h3 class="font-semibold mb-3 text-sm" style="color:#1a2e28">Histórico de transações</h3>
+      <div class="space-y-2 mb-6">
+       <div class="flex justify-between items-center p-4 rounded-xl" style="background:#fff;border:1px solid #e8ece9">
+        <div>
+         <p class="font-medium text-sm" style="color:#1a2e28">Serviço de pintura</p>
+         <p class="text-xs" style="color:#5f7a70">12 Jan 2025</p>
+        </div><span class="font-semibold text-sm" style="color:#ef4444">- R$ 200,00</span>
+       </div>
+       <div class="flex justify-between items-center p-4 rounded-xl" style="background:#fff;border:1px solid #e8ece9">
+        <div>
+         <p class="font-medium text-sm" style="color:#1a2e28">Depósito</p>
+         <p class="text-xs" style="color:#5f7a70">10 Jan 2025</p>
+        </div><span class="font-semibold text-sm" style="color:#0ea585">+ R$ 550,00</span>
+       </div>
+      </div>
+      <div class="p-5 rounded-2xl" style="background:#fff;border:1px solid #e8ece9">
+       <h3 class="font-semibold text-sm mb-3" style="color:#1a2e28">Solicitar estorno</h3>
+       <p class="text-xs mb-4" style="color:#5f7a70">Caso tenha tido algum problema, solicite o reembolso do valor pago. Analisaremos em até 48h.</p>
+       <form onsubmit="handleRefund(event)" class="space-y-3"><select class="w-full px-4 py-3 rounded-xl text-sm" style="background:#f8faf9;border:1px solid #d4ddd8;color:#1a2e28"> <option>Serviço de pintura — R$ 200,00</option> </select> <textarea placeholder="Descreva o motivo do estorno..." rows="3" class="w-full px-4 py-3 rounded-xl text-sm resize-none" style="background:#f8faf9;border:1px solid #d4ddd8;color:#1a2e28"></textarea> <button type="submit" class="w-full py-3 rounded-xl text-white font-semibold text-sm" style="background:#0ea585">Solicitar estorno</button>
+       </form>
+      </div>
+     </div><!-- TAB: SUPPORT -->
+     <div id="tab-support" class="dash-content hidden fade-in">
+      <h2 class="text-xl font-bold mb-5" style="color:#1a2e28">Central de Suporte</h2>
+      <div class="space-y-3 mb-6">
+       <div class="p-4 rounded-xl cursor-pointer hover:shadow-sm transition" style="background:#fff;border:1px solid #e8ece9" onclick="this.querySelector('.faq-answer').classList.toggle('hidden')">
+        <div class="flex justify-between items-center">
+         <p class="font-medium text-sm" style="color:#1a2e28">O que acontece se o prestador danificar minha propriedade?</p><i data-lucide="chevron-down" style="width:16px;height:16px;color:#94a3b8"></i>
+        </div>
+        <p class="faq-answer hidden mt-3 text-sm leading-relaxed" style="color:#5f7a70">A Projeto Integrador possui uma política de proteção ao cliente. Caso o prestador cause danos comprovados à sua propriedade durante a realização do serviço, a plataforma cobre os prejuízos em até R$ 10.000,00 após análise da ocorrência.</p>
+       </div>
+       <div class="p-4 rounded-xl cursor-pointer hover:shadow-sm transition" style="background:#fff;border:1px solid #e8ece9" onclick="this.querySelector('.faq-answer').classList.toggle('hidden')">
+        <div class="flex justify-between items-center">
+         <p class="font-medium text-sm" style="color:#1a2e28">Como solicito um estorno?</p><i data-lucide="chevron-down" style="width:16px;height:16px;color:#94a3b8"></i>
+        </div>
+        <p class="faq-answer hidden mt-3 text-sm leading-relaxed" style="color:#5f7a70">Acesse sua Carteira, selecione a transação desejada e clique em "Solicitar estorno". Nosso time analisará em até 48h e o valor será devolvido ao seu método de pagamento original.</p>
+       </div>
+       <div class="p-4 rounded-xl cursor-pointer hover:shadow-sm transition" style="background:#fff;border:1px solid #e8ece9" onclick="this.querySelector('.faq-answer').classList.toggle('hidden')">
+        <div class="flex justify-between items-center">
+         <p class="font-medium text-sm" style="color:#1a2e28">O prestador não apareceu, o que faço?</p><i data-lucide="chevron-down" style="width:16px;height:16px;color:#94a3b8"></i>
+        </div>
+        <p class="faq-answer hidden mt-3 text-sm leading-relaxed" style="color:#5f7a70">Relate o ocorrido pelo formulário de suporte abaixo. Reembolsaremos integralmente e o prestador receberá uma penalidade na plataforma.</p>
+       </div>
+      </div>
+      <div class="p-5 rounded-2xl" style="background:#fff;border:1px solid #e8ece9">
+       <h3 class="font-semibold text-sm mb-3" style="color:#1a2e28">Falar com o suporte</h3>
+       <form onsubmit="handleSupport(event)" class="space-y-3">
+        <div><label for="support-subject" class="block text-xs font-medium mb-1" style="color:#5f7a70">Assunto</label> <input id="support-subject" type="text" required placeholder="Descreva brevemente" class="w-full px-4 py-3 rounded-xl text-sm" style="background:#f8faf9;border:1px solid #d4ddd8;color:#1a2e28">
+        </div>
+        <div><label for="support-msg" class="block text-xs font-medium mb-1" style="color:#5f7a70">Mensagem</label> <textarea id="support-msg" required rows="4" placeholder="Conte-nos o que aconteceu..." class="w-full px-4 py-3 rounded-xl text-sm resize-none" style="background:#f8faf9;border:1px solid #d4ddd8;color:#1a2e28"></textarea>
+        </div><button type="submit" class="w-full py-3 rounded-xl text-white font-semibold text-sm" style="background:#0ea585">Enviar mensagem</button>
+       </form>
+      </div>
+     </div><!-- TAB: PROFILE -->
+     <div id="tab-profile" class="dash-content hidden fade-in">
+      <h2 class="text-xl font-bold mb-5" style="color:#1a2e28">Meu Perfil</h2>
+      <div class="p-6 rounded-2xl mb-5 flex items-center gap-4" style="background:#fff;border:1px solid #e8ece9">
+       <div class="w-16 h-16 rounded-full flex items-center justify-center text-xl font-bold text-white" style="background:#0ea585" id="profile-avatar">
+        M
+       </div>
+       <div>
+        <p class="font-bold text-lg" style="color:#1a2e28" id="profile-name">Maria</p>
+        <p class="text-sm" style="color:#5f7a70" id="profile-type">Cliente</p>
+       </div>
+      </div>
+      <div class="p-5 rounded-2xl mb-4" style="background:#fff;border:1px solid #e8ece9">
+       <div class="flex items-center gap-3 mb-3">
+        <i data-lucide="shield-check" style="width:18px;height:18px;color:#0ea585"></i><span class="text-sm font-medium" style="color:#1a2e28">Proteção ativa</span>
+       </div>
+       <p class="text-xs" style="color:#5f7a70">Seus serviços contratados estão cobertos pela garantia Projeto Integrador de até R$ 10.000 contra danos à propriedade.</p>
+      </div><button onclick="showPage('landing');currentUser=null" class="w-full py-3 rounded-xl font-semibold text-sm transition" style="background:#fef2f2;color:#ef4444">Sair da conta</button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+// ===== DATA =====
+const providers = [
+  {
+    id: 1, name: "Carlos Mendes", category: "eletricista", title: "Eletricista Residencial e Comercial",
+    location: "São Paulo, SP", rating: 4.9, reviews: 127, connections: 342,
+    bio: "Eletricista com 15 anos de experiência em instalações residenciais e comerciais. Especialista em automação residencial e energia solar.",
+    skills: ["Instalação Elétrica", "Automação", "Energia Solar", "Manutenção Preventiva"],
+    experience: "15 anos",
+    publications: [
+      { type: "text", content: "Finalizamos mais uma instalação de painéis solares! Economia de até 80% na conta de luz para nosso cliente. 🔆", likes: 45, comments: 12, time: "2 dias" },
+      { type: "photo", content: "Projeto de automação residencial completo - iluminação inteligente em todos os ambientes.", likes: 89, comments: 23, time: "5 dias", color: "#fbbf24" },
+      { type: "photo", content: "Quadro elétrico organizado e dentro das normas. Segurança em primeiro lugar!", likes: 56, comments: 8, time: "1 semana", color: "#f59e0b" }
+    ]
+  },
+  {
+    id: 2, name: "Ana Rodrigues", category: "designer", title: "Designer de Interiores",
+    location: "Rio de Janeiro, RJ", rating: 5.0, reviews: 89, connections: 518,
+    bio: "Transformo ambientes com criatividade e funcionalidade. Especialista em decoração contemporânea e espaços compactos.",
+    skills: ["Design de Interiores", "Decoração", "Projeto 3D", "Paisagismo"],
+    experience: "8 anos",
+    publications: [
+      { type: "photo", content: "Projeto finalizado! Sala de estar com conceito aberto e tons neutros. Cliente apaixonada! 🏡", likes: 134, comments: 31, time: "1 dia", color: "#8b5cf6" },
+      { type: "text", content: "Dica: Espelhos estratégicos podem dobrar a sensação de espaço em apartamentos pequenos. Quem quer mais dicas?", likes: 67, comments: 19, time: "3 dias" },
+      { type: "photo", content: "Antes e depois: cozinha americana com ilha central e iluminação pendente.", likes: 201, comments: 42, time: "1 semana", color: "#a78bfa" }
+    ]
+  },
+  {
+    id: 3, name: "Roberto Silva", category: "encanador", title: "Encanador e Instalador Hidráulico",
+    location: "Belo Horizonte, MG", rating: 4.8, reviews: 95, connections: 210,
+    bio: "Resolvo qualquer problema hidráulico com rapidez e qualidade. Atendimento 24h para emergências.",
+    skills: ["Hidráulica", "Aquecedores", "Esgoto", "Caixa d'água"],
+    experience: "12 anos",
+    publications: [
+      { type: "text", content: "Atendimento de emergência realizado com sucesso! Vazamento resolvido em menos de 1 hora. 💧", likes: 28, comments: 5, time: "3 dias" },
+      { type: "photo", content: "Instalação de sistema de aquecimento solar - economia e sustentabilidade.", likes: 43, comments: 11, time: "1 semana", color: "#06b6d4" }
+    ]
+  },
+  {
+    id: 4, name: "Fernanda Costa", category: "pintor", title: "Pintora Artística e Residencial",
+    location: "Curitiba, PR", rating: 4.9, reviews: 76, connections: 289,
+    bio: "Arte e técnica em cada parede. Especialista em texturas, efeitos decorativos e pintura artística mural.",
+    skills: ["Pintura Residencial", "Textura", "Grafite Artístico", "Efeitos Especiais"],
+    experience: "10 anos",
+    publications: [
+      { type: "photo", content: "Mural artístico finalizado para cafeteria no centro! 8 metros de pura arte. 🎨", likes: 312, comments: 67, time: "2 dias", color: "#ec4899" },
+      { type: "photo", content: "Textura marmorizada em sala de jantar - elegância e sofisticação.", likes: 156, comments: 28, time: "4 dias", color: "#f472b6" },
+      { type: "text", content: "Abrindo agenda para janeiro! Quem quer renovar os ambientes para o ano novo?", likes: 45, comments: 33, time: "6 dias" }
+    ]
+  },
+  {
+    id: 5, name: "Lucas Oliveira", category: "desenvolvedor", title: "Desenvolvedor Web Full Stack",
+    location: "Florianópolis, SC", rating: 4.7, reviews: 54, connections: 631,
+    bio: "Crio soluções digitais sob medida. Sites, aplicativos e sistemas para impulsionar seu negócio.",
+    skills: ["React", "Node.js", "UI/UX", "E-commerce"],
+    experience: "6 anos",
+    publications: [
+      { type: "text", content: "Novo projeto no ar! E-commerce completo com integração de pagamentos e gestão de estoque. 🚀", likes: 78, comments: 15, time: "1 dia" },
+      { type: "photo", content: "Dashboard administrativo com gráficos em tempo real para gestão de vendas.", likes: 92, comments: 19, time: "5 dias", color: "#3b82f6" }
+    ]
+  },
+  {
+    id: 6, name: "Marcos Pereira", category: "marceneiro", title: "Marceneiro e Designer de Móveis",
+    location: "Porto Alegre, RS", rating: 4.9, reviews: 112, connections: 178,
+    bio: "Móveis planejados com design exclusivo. Do projeto à instalação, entrego qualidade e acabamento impecável.",
+    skills: ["Móveis Planejados", "Restauração", "MDF", "Madeira Maciça"],
+    experience: "20 anos",
+    publications: [
+      { type: "photo", content: "Cozinha planejada em MDF branco com detalhes em freijó. Funcional e linda!", likes: 167, comments: 38, time: "3 dias", color: "#d97706" },
+      { type: "text", content: "Restauração de cômoda de 1940 finalizada. Preservar a história é minha paixão. 🪵", likes: 89, comments: 21, time: "1 semana" }
+    ]
+  }
+];
+
+const chatData = {
+  1:{name:"Mário da Silva",avatar:"CS",messages:[
+    {from:"them",text:"Olá! Vi que você precisa de um eletricista. Como posso ajudar?",time:"10:30"},
+    {from:"me",text:"Oi Mário! Preciso trocar a fiação do meu apartamento.",time:"10:32"},
+    {from:"them",text:"Certo! Quantos cômodos tem o apartamento? Assim consigo fazer um orçamento mais preciso.",time:"10:33"},
+  ]},
+  2:{name:"Ana de Souza",avatar:"AS",messages:[
+    {from:"them",text:"Bom dia! Estou disponível esta semana para agendamento 😊",time:"09:15"},
+  ]}
+};
+
+let currentUser = null;
+let selectedProvider = null;
+let currentChatId = null;
+
+// ===== NAVIGATION =====
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(id==='dashboard'){renderProviders(providers);showDashTab('search');}
+  lucide.createIcons();
+}
+
+function showDashTab(tab){
+  document.querySelectorAll('.dash-content').forEach(c=>{c.classList.add('hidden');c.classList.remove('fade-in')});
+  const el=document.getElementById('tab-'+tab);
+  el.classList.remove('hidden');
+  void el.offsetWidth;
+  el.classList.add('fade-in');
+  document.querySelectorAll('.dash-tab').forEach(b=>b.style.color='#94a3b8');
+  const btns=document.querySelectorAll('.dash-tab');
+  const tabs=['search','chat','wallet','support','profile'];
+  const idx=tabs.indexOf(tab);
+  if(idx>=0&&btns[idx])btns[idx].style.color='#0ea585';
+  if(tab==='chat')renderChatList();
+  lucide.createIcons();
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.remove('hidden');
+  setTimeout(()=>t.classList.add('hidden'),2500);
+}
+
+// ===== AUTH =====
+function handleRegister(e){
+  e.preventDefault();
+  const name=document.getElementById('reg-name').value;
+  const type=document.getElementById('reg-type').value;
+  currentUser={name,type};
+  document.getElementById('profile-avatar').textContent=name.charAt(0).toUpperCase();
+  document.getElementById('profile-name').textContent=name;
+  document.getElementById('profile-type').textContent=type==='client'?'Cliente':'Prestador';
+  showToast('Conta criada com sucesso!');
+  showPage('dashboard');
+}
+function handleLogin(e){
+  e.preventDefault();
+  currentUser={name:'Maria',type:'client'};
+  showToast('Bem-vinda de volta, Maria!');
+  showPage('dashboard');
+}
+
+document.getElementById('reg-type').addEventListener('change',function(){
+  document.getElementById('reg-category-wrap').classList.toggle('hidden',this.value!=='provider');
+});
+
+// ===== PROVIDERS =====
+function getInitials(name) {
+  return name.split(" ").map(n => n[0]).join("").substring(0, 2);
+}
+
+function getAvatarColor(id) {
+  const colors = ["#059669","#7c3aed","#0891b2","#e11d48","#2563eb","#ca8a04"];
+  return colors[(id - 1) % colors.length];
+}
+
+function renderProviders(list) {
+  const grid = document.getElementById("providers-grid");
+  grid.innerHTML = list.map(p => `
+    <div class="bg-white rounded-xl border border-slate-200 card-hover cursor-pointer overflow-hidden" onclick="showProfile(${p.id})">
+      <div class="h-16 relative" style="background: linear-gradient(135deg, ${getAvatarColor(p.id)}22, ${getAvatarColor(p.id)}44)">
+        <div class="absolute -bottom-6 left-4 w-14 h-14 rounded-full flex items-center justify-center text-white font-bold text-lg border-3 border-white shadow" style="background:${getAvatarColor(p.id)};border:3px solid white">${getInitials(p.name)}</div>
+      </div>
+      <div class="pt-8 px-4 pb-4">
+        <h3 class="font-semibold text-slate-800">${p.name}</h3>
+        <p class="text-sm text-slate-500 mt-0.5">${p.title}</p>
+        <p class="text-xs text-slate-400 mt-1 flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i>${p.location}</p>
+        <div class="flex items-center gap-3 mt-3 pt-3 border-t border-slate-100">
+          <span class="flex items-center gap-1 text-xs text-amber-600 font-medium"><i data-lucide="star" class="w-3 h-3"></i>${p.rating}</span>
+          <span class="text-xs text-slate-400">${p.reviews} avaliações</span>
+          <span class="text-xs text-slate-400 ml-auto">${p.connections} conexões</span>
+        </div>
+      </div>
+    </div>
+  `).join("");
+  lucide.createIcons();
+}
+
+let currentFilter = "";
+let currentCategory = "";
+
+function filterProviders(query) {
+  currentFilter = query.toLowerCase();
+  applyFilters();
+}
+
+function filterByCategory(cat) {
+  currentCategory = cat;
+  applyFilters();
+}
+
+function applyFilters() {
+  let filtered = providers;
+  if (currentFilter) filtered = filtered.filter(p => p.name.toLowerCase().includes(currentFilter) || p.title.toLowerCase().includes(currentFilter) || p.category.includes(currentFilter));
+  if (currentCategory) filtered = filtered.filter(p => p.category === currentCategory);
+  renderProviders(filtered);
+}
+
+function showProfile(id) {
+  const p = providers.find(pr => pr.id === id);
+  if (!p) return;
+  document.getElementById("search-view").classList.add("hidden");
+  document.getElementById("profile-view").classList.remove("hidden");
+  document.getElementById("profile-view").classList.add("fade-in");
+
+  document.getElementById("profile-content").innerHTML = `
+    <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+      <div class="h-32 relative" style="background: linear-gradient(135deg, ${getAvatarColor(p.id)}33, ${getAvatarColor(p.id)}66)">
+        <div class="absolute -bottom-10 left-6 w-24 h-24 rounded-full flex items-center justify-center text-white font-bold text-3xl border-4 border-white shadow-lg" style="background:${getAvatarColor(p.id)}">${getInitials(p.name)}</div>
+      </div>
+      <div class="pt-14 px-6 pb-6">
+        <div class="flex flex-col md:flex-row md:items-start md:justify-between">
+          <div>
+            <h1 class="text-2xl font-bold text-slate-800">${p.name}</h1>
+            <p class="text-slate-600 mt-1">${p.title}</p>
+            <p class="text-sm text-slate-400 mt-1 flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i>${p.location} · <i data-lucide="clock" class="w-3.5 h-3.5"></i>${p.experience} de experiência</p>
+            <p class="text-sm text-emerald-600 font-medium mt-1">${p.connections} conexões</p>
+          </div>
+          <div class="flex gap-2 mt-4 md:mt-0">
+            <button class="px-5 py-2 bg-emerald-600 text-white rounded-full text-sm font-medium hover:bg-emerald-700 transition flex items-center gap-1"><i data-lucide="user-plus" class="w-4 h-4"></i>Conectar</button>
+            <button class="px-5 py-2 border border-emerald-600 text-emerald-600 rounded-full text-sm font-medium hover:bg-emerald-50 transition flex items-center gap-1"><i data-lucide="message-circle" class="w-4 h-4"></i>Mensagem</button>
+          </div>
+        </div>
+        <div class="mt-4 flex items-center gap-2">
+          <span class="flex items-center gap-1 text-amber-500 font-semibold"><i data-lucide="star" class="w-4 h-4"></i>${p.rating}</span>
+          <span class="text-sm text-slate-400">(${p.reviews} avaliações)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4">
+      <div class="lg:col-span-1 space-y-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-5">
+          <h3 class="font-semibold text-slate-700 mb-3">Sobre</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">${p.bio}</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-5">
+          <h3 class="font-semibold text-slate-700 mb-3">Competências</h3>
+          <div class="flex flex-wrap gap-2">${p.skills.map(s => `<span class="px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-medium rounded-full">${s}</span>`).join("")}</div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-2 space-y-4">
+        <h3 class="font-semibold text-slate-700">Publicações</h3>
+        ${p.publications.map(pub => `
+          <div class="bg-white rounded-xl border border-slate-200 p-5">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-bold" style="background:${getAvatarColor(p.id)}">${getInitials(p.name)}</div>
+              <div>
+                <p class="font-medium text-sm text-slate-800">${p.name}</p>
+                <p class="text-xs text-slate-400">${pub.time} atrás</p>
+              </div>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">${pub.content}</p>
+            ${pub.type === "photo" ? `<div class="mt-3 h-48 rounded-lg flex items-center justify-center" style="background: linear-gradient(135deg, ${pub.color}33, ${pub.color}66)"><i data-lucide="image" class="w-12 h-12" style="color:${pub.color}"></i></div>` : ""}
+            <div class="flex items-center gap-5 mt-4 pt-3 border-t border-slate-100">
+              <button class="flex items-center gap-1 text-xs text-slate-500 hover:text-emerald-600 transition"><i data-lucide="heart" class="w-4 h-4"></i>${pub.likes}</button>
+              <button class="flex items-center gap-1 text-xs text-slate-500 hover:text-emerald-600 transition"><i data-lucide="message-circle" class="w-4 h-4"></i>${pub.comments}</button>
+              <button class="flex items-center gap-1 text-xs text-slate-500 hover:text-emerald-600 transition"><i data-lucide="share-2" class="w-4 h-4"></i>Compartilhar</button>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `;
+  lucide.createIcons();
+}
+
+function showSearchView() {
+  document.getElementById("profile-view").classList.add("hidden");
+  document.getElementById("search-view").classList.remove("hidden");
+}
+
+// ===== CHAT =====
+function renderChatList(){
+  const el=document.getElementById('chat-contacts');
+  const ids=Object.keys(chatData);
+  el.innerHTML=ids.map(id=>{const c=chatData[id];const last=c.messages[c.messages.length-1];return`
+    <div onclick="openChat(${id})" class="flex items-center gap-3 p-4 rounded-xl cursor-pointer hover:shadow-sm transition" style="background:#fff;border:1px solid #e8ece9">
+      <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-white flex-shrink-0" style="background:#0ea585">${c.avatar}</div>
+      <div class="flex-1 min-w-0"><p class="font-semibold text-sm" style="color:#1a2e28">${c.name}</p><p class="text-xs truncate" style="color:#5f7a70">${last?last.text:'Inicie a conversa...'}</p></div>
+      ${last?`<span class="text-[10px] flex-shrink-0" style="color:#94a3b8">${last.time}</span>`:''}
+    </div>`}).join('');
+  document.getElementById('chat-list-view').classList.remove('hidden');
+  document.getElementById('chat-conversation-view').classList.add('hidden');
+}
+
+function openChat(id){
+  currentChatId=id;
+  const c=chatData[id];
+  document.getElementById('chat-list-view').classList.add('hidden');
+  document.getElementById('chat-conversation-view').classList.remove('hidden');
+  document.getElementById('chat-header').innerHTML=`
+    <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-white" style="background:#0ea585">${c.avatar}</div>
+    <div><p class="font-semibold text-sm" style="color:#1a2e28">${c.name}</p><p class="text-xs" style="color:#5f7a70">Online</p></div>`;
+  renderMessages();
+  lucide.createIcons();
+}
+
+function renderMessages(){
+  const c=chatData[currentChatId];
+  const el=document.getElementById('chat-messages');
+  el.innerHTML=c.messages.map(m=>`
+    <div class="flex ${m.from==='me'?'justify-end':'justify-start'}">
+      <div class="${m.from==='me'?'chat-bubble-right':'chat-bubble-left'} px-4 py-2.5 max-w-[80%]" style="${m.from==='me'?'background:#0ea585;color:#fff':''}">
+        <p class="text-sm">${m.text}</p>
+        <p class="text-[10px] mt-1 ${m.from==='me'?'text-white/60':'text-gray-400'}">${m.time}</p>
+      </div>
+    </div>`).join('');
+  el.scrollTop=el.scrollHeight;
+}
+
+function sendMessage(e){
+  e.preventDefault();
+  const input=document.getElementById('chat-input');
+  if(!input.value.trim())return;
+  const now=new Date();
+  const time=now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0');
+  chatData[currentChatId].messages.push({from:'me',text:input.value.trim(),time});
+  input.value='';
+  renderMessages();
+  // Simulated reply
+  setTimeout(()=>{
+    chatData[currentChatId].messages.push({from:'them',text:'Obrigado pela mensagem! Vou verificar e te respondo em breve 👍',time});
+    renderMessages();
+  },1200);
+}
+
+function backToChats(){renderChatList();lucide.createIcons()}
+
+// ===== FORMS =====
+function handleRefund(e){e.preventDefault();showToast('Solicitação de estorno enviada!')}
+function handleSupport(e){e.preventDefault();showToast('Mensagem enviada ao suporte!');e.target.reset()}
+
+// ===== ELEMENT SDK =====
+const defaultConfig = {
+  brand_name:'Projeto Integrador',
+  hero_title:'Encontre o profissional ideal',
+  hero_subtitle:'Conectamos você aos melhores prestadores de serviço da sua região, com segurança e praticidade.',
+  background_color:'#f8faf9',
+  surface_color:'#ffffff',
+  text_color:'#1a2e28',
+  primary_action_color:'#0ea585',
+  secondary_action_color:'#5f7a70',
+  font_family:'DM Sans',
+  font_size:14
+};
+
+function applyConfig(config){
+  const c=k=>config[k]||defaultConfig[k];
+  // Text
+  document.querySelectorAll('#nav-brand,#dash-brand').forEach(el=>el.textContent=c('brand_name'));
+  const ht=document.getElementById('hero-title');if(ht)ht.textContent=c('hero_title');
+  const hs=document.getElementById('hero-subtitle');if(hs)hs.textContent=c('hero_subtitle');
+  // Colors
+  const bg=c('background_color'),sf=c('surface_color'),tx=c('text_color'),pa=c('primary_action_color'),sa=c('secondary_action_color');
+  document.getElementById('app').style.background=bg;
+  document.querySelectorAll('[style*="background:#fff"]').forEach(el=>el.style.background=sf);
+  // Font
+  const ff=c('font_family')+', sans-serif';
+  document.body.style.fontFamily=ff;
+  const fs=c('font_size');
+  document.body.style.fontSize=fs+'px';
+}
+
+if(window.elementSdk){
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange:async(config)=>applyConfig(config),
+    mapToCapabilities:(config)=>({
+      recolorables:[
+        {get:()=>config.background_color||defaultConfig.background_color,set:v=>{config.background_color=v;window.elementSdk.setConfig({background_color:v})}},
+        {get:()=>config.surface_color||defaultConfig.surface_color,set:v=>{config.surface_color=v;window.elementSdk.setConfig({surface_color:v})}},
+        {get:()=>config.text_color||defaultConfig.text_color,set:v=>{config.text_color=v;window.elementSdk.setConfig({text_color:v})}},
+        {get:()=>config.primary_action_color||defaultConfig.primary_action_color,set:v=>{config.primary_action_color=v;window.elementSdk.setConfig({primary_action_color:v})}},
+        {get:()=>config.secondary_action_color||defaultConfig.secondary_action_color,set:v=>{config.secondary_action_color=v;window.elementSdk.setConfig({secondary_action_color:v})}},
+      ],
+      borderables:[],
+      fontEditable:{get:()=>config.font_family||defaultConfig.font_family,set:v=>{config.font_family=v;window.elementSdk.setConfig({font_family:v})}},
+      fontSizeable:{get:()=>config.font_size||defaultConfig.font_size,set:v=>{config.font_size=v;window.elementSdk.setConfig({font_size:v})}}
+    }),
+    mapToEditPanelValues:(config)=>new Map([
+      ['brand_name',config.brand_name||defaultConfig.brand_name],
+      ['hero_title',config.hero_title||defaultConfig.hero_title],
+      ['hero_subtitle',config.hero_subtitle||defaultConfig.hero_subtitle],
+    ])
+  });
+}
+
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e271281f3c0cb61',t:'MTc3NDUzNzcyMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
